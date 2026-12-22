@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MotionOS Control Panel</title>
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         SECTION 1: PAGE INTRODUCTION
+         ========================================== -->
+
+    <h1>MotionOS Control Panel</h1>
+
+    <p>Configure and manage connected devices.</p>
+
+    <hr>
+
+
+    <!-- ==========================================
+         SECTION 2: SYSTEM CONTROL BUTTONS
+         ========================================== -->
+
+    <h2>System Controls</h2>
+
+    <!-- The button element creates a clickable button.
+
+         type="button" : General-purpose button.
+         type="submit" : Submits a form.
+         type="reset"  : Resets a form.
+
+         These buttons do not perform any actions yet.
+         JavaScript will provide their functionality later. -->
+
+    <button type="button">Start System</button>
+
+    <button type="button">Stop System</button>
+
+    <p>System Status: <strong>Offline</strong></p>
+
+    <hr>
+
+
+    <!-- ==========================================
+         SECTION 3: DEVICE CONFIGURATION FORM
+         ========================================== -->
+
+    <h2>Device Configuration</h2>
+
+    <!-- A form groups related inputs together.
+         Forms allow users to enter and submit information. -->
+
+    <form>
+
+
+        <!-- ======================================
+             TEXT INPUT
+             ====================================== -->
+
+        <h3>Device Name</h3>
+
+        <!-- The label describes an input.
+
+             The label's for attribute must match the
+             input's id to associate the two elements. -->
+
+        <label for="device-name">Device Name:</label>
+
+        <!-- type="text" creates a text input.
+
+             id: Unique identifier within the webpage.
+             name: Field name used when submitting data.
+             placeholder: Hint displayed when input is empty.
+             required: Prevents normal form submission if empty. -->
+
+        <input type="text"
+               id="device-name"
+               name="deviceName"
+               placeholder="Enter device name"
+               required>
+
+
+        <!-- ======================================
+             NUMERICAL INPUT
+             ====================================== -->
+
+        <h3>Servo Control</h3>
+
+        <label for="servo-angle">Servo Angle:</label>
+
+        <!-- type="number" accepts numerical values.
+
+             min: Minimum valid value.
+             max: Maximum valid value.
+             step: Adjustment increment.
+             value: Initial input value.
+
+             This input represents a servo angle from
+             0 to 180 degrees in increments of 5. -->
+
+        <input type="number"
+               id="servo-angle"
+               name="servoAngle"
+               min="0"
+               max="180"
+               step="5"
+               value="90">
+
+        degrees
+
+
+        <!-- ======================================
+             RANGE INPUT (SLIDER)
+             ====================================== -->
+
+        <h3>Motor Control</h3>
+
+        <label for="motor-speed">Motor Speed:</label>
+
+        <!-- type="range" creates a slider.
+
+             The minimum value is 0.
+             The maximum value is 100.
+             Each adjustment changes the value by 10.
+             The initial value is 50.
+
+             JavaScript will eventually allow us to
+             display the current numerical value. -->
+
+        <input type="range"
+               id="motor-speed"
+               name="motorSpeed"
+               min="0"
+               max="100"
+               step="10"
+               value="50">
+
+
+        <!-- ======================================
+             CHECKBOXES
+             ====================================== -->
+
+        <h3>System Features</h3>
+
+        <!-- type="checkbox" creates an independent
+             on/off selection.
+
+             Multiple checkboxes can be selected at once.
+
+             checked selects an option by default.
+             value specifies the submitted value when checked. -->
+
+        <input type="checkbox"
+               id="camera"
+               name="camera"
+               value="enabled"
+               checked>
+
+        <label for="camera">Enable Camera</label>
+
+        <br>
+
+        <input type="checkbox"
+               id="tracking"
+               name="tracking"
+               value="enabled">
+
+        <label for="tracking">Enable Tracking</label>
+
+        <br>
+
+        <input type="checkbox"
+               id="logging"
+               name="logging"
+               value="enabled">
+
+        <label for="logging">Enable Data Logging</label>
+
+
+        <!-- ======================================
+             RADIO BUTTONS
+             ====================================== -->
+
+        <h3>Operating Mode</h3>
+
+        <!-- type="radio" allows one selection per group.
+
+             Both radio buttons share name="mode".
+             This groups them together so only one
+             can be selected at a time.
+
+             Each button has its own unique id and value. -->
+
+        <input type="radio"
+               id="manual"
+               name="mode"
+               value="manual"
+               checked>
+
+        <label for="manual">Manual Mode</label>
+
+        <br>
+
+        <input type="radio"
+               id="automatic"
+               name="mode"
+               value="automatic">
+
+        <label for="automatic">Automatic Mode</label>
+
+
+        <!-- ======================================
+             DROPDOWN MENU
+             ====================================== -->
+
+        <h3>Device Selection</h3>
+
+        <label for="device">Select Device:</label>
+
+        <!-- select creates a dropdown menu.
+
+             Each option represents a selectable item.
+             The text is displayed to the user.
+             The value is used when submitting data.
+
+             selected specifies the initial selection. -->
+
+        <select id="device" name="device">
+
+            <option value="pi" selected>
+                Raspberry Pi 4
+            </option>
+
+            <option value="watch">
+                Genesis Watch
+            </option>
+
+            <option value="pico">
+                Raspberry Pi Pico
+            </option>
+
+        </select>
+
+
+        <!-- ======================================
+             FORM CONTROL BUTTONS
+             ====================================== -->
+
+        <hr>
+
+        <!-- submit attempts to submit the form data.
+             reset restores inputs to their initial values. -->
+
+        <button type="submit">Apply Settings</button>
+
+        <button type="reset">Reset Settings</button>
+
+    </form>
+
+    <hr>
+
+
+    <!-- ==========================================
+         SECTION 4: NAVIGATION
+         ========================================== -->
+
+    <a href="index.html"
+       title="Return to the main dashboard">
+
+        Return to Dashboard
+
+    </a>
+
+</body>
+
+</html>
