@@ -1,0 +1,281 @@
+/* ==========================================
+   SECTION 1: GENERAL WEBPAGE STYLING
+   ========================================== */
+
+/*
+    body targets the entire visible webpage.
+
+    font-family: Specifies the font.
+    background-color: Sets the background color.
+    color: Sets the default text color.
+    max-width: Limits the width of the content.
+    margin: Controls the outside spacing.
+    padding: Controls the inside spacing.
+*/
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef2f6;
+    color: #1e293b;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px;
+}
+
+
+/* ==========================================
+   SECTION 2: HEADINGS
+   ========================================== */
+
+/* Each selector targets a different heading level. */
+
+h1 {
+    color: #17365d;
+    font-size: 36px;
+}
+
+h2 {
+    color: #24578a;
+    font-size: 24px;
+}
+
+h3 {
+    color: #334155;
+    font-size: 18px;
+}
+
+
+/* ==========================================
+   SECTION 3: HEADER AND NAVIGATION
+   ========================================== */
+
+header {
+    background-color: #17365d;
+    padding: 25px;
+    border-radius: 10px;
+    color: white;
+}
+
+/*
+    header h1 targets only h1 elements located
+    inside the header container.
+*/
+
+header h1 {
+    color: white;
+}
+
+nav {
+    background-color: #dbe5ef;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   SECTION 4: HYPERLINKS
+   ========================================== */
+
+/*
+    text-decoration: none removes the underline.
+
+    margin-right adds space between links.
+*/
+
+a {
+    color: #24578a;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+/*
+    :hover applies styling when the mouse
+    is positioned over an element.
+*/
+
+a:hover {
+    color: #0d6efd;
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   SECTION 5: SEMANTIC CONTAINERS
+   ========================================== */
+
+/*
+    Every section element receives a white
+    background, rounded corners and spacing.
+*/
+
+section {
+    background-color: white;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    border: 1px solid #d1d9e0;
+}
+
+
+/* ==========================================
+   SECTION 6: DEVICE CARDS
+   ========================================== */
+
+/*
+    A period before a selector identifies a class.
+
+    .device-card targets every HTML element
+    containing class="device-card".
+*/
+
+.device-card {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+
+/* ==========================================
+   SECTION 7: INDIVIDUAL ELEMENTS
+   ========================================== */
+
+/*
+    A hashtag before a selector identifies an ID.
+
+    #system-state targets the specific element
+    containing id="system-state".
+*/
+
+#system-state {
+    color: green;
+    font-weight: bold;
+}
+
+#camera-state {
+    color: green;
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   SECTION 8: BUTTONS
+   ========================================== */
+
+/*
+    border-radius: Rounds the corners.
+    cursor: pointer changes the mouse cursor
+    when hovering over the button.
+*/
+
+button {
+    background-color: #24578a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #17365d;
+}
+
+
+/* ==========================================
+   SECTION 9: FORMS AND INPUTS
+   ========================================== */
+
+form {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+}
+
+/*
+    Attribute selectors allow us to target
+    specific types of input.
+
+    These styles affect only text inputs,
+    numerical inputs and dropdown menus.
+*/
+
+input[type="text"],
+input[type="number"],
+select {
+    padding: 8px;
+    font-size: 15px;
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+}
+
+/* Styles only range inputs (sliders). */
+
+input[type="range"] {
+    width: 220px;
+    accent-color: #24578a;
+}
+
+/* Changes the selected color of these controls. */
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: #24578a;
+}
+
+
+/* ==========================================
+   SECTION 10: TABLES
+   ========================================== */
+
+/*
+    width: 100% makes the table fill its container.
+
+    border-collapse combines neighboring borders
+    into a single border.
+*/
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+/*
+    A comma allows multiple selectors
+    to share the same styling.
+*/
+
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #17365d;
+    color: white;
+}
+
+/* Highlights a table row when hovered over. */
+
+tbody tr:hover {
+    background-color: #e2e8f0;
+}
+
+
+/* ==========================================
+   SECTION 11: FOOTER
+   ========================================== */
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 15px;
+    font-size: 14px;
+}
