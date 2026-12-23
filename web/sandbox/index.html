@@ -1,287 +1,325 @@
 <!DOCTYPE html>
-
-<!-- Defines the start of the HTML document.
-     The lang attribute specifies that the document uses English. -->
 <html lang="en">
 
 <head>
 
-    <!-- Connects this webpage to our external CSS stylesheet. -->
-<link rel="stylesheet" href="style.css">
-
-    <!-- Defines the character encoding used by the webpage. -->
+    <!-- Defines the character encoding of the webpage. -->
     <meta charset="UTF-8">
 
-    <!-- Adjusts the webpage viewport to match the device screen width. -->
+    <!-- Allows the webpage to adapt to different screen sizes,
+         including phones, tablets and desktop computers. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Defines the name displayed on the browser tab. -->
-    <title>Connected Devices</title>
+    <!-- Defines the title displayed on the browser tab. -->
+    <title>MotionOS Dashboard</title>
+
+    <!-- Connects the HTML document to our external CSS stylesheet.
+         All three HTML pages share this stylesheet. -->
+    <link rel="stylesheet" href="style.css">
 
 </head>
 
 <body>
 
     <!-- ==========================================
-         SECTION 1: PAGE INTRODUCTION
+         SECTION 1: PAGE HEADER
          ========================================== -->
 
-    <!-- h1 represents the main heading of the webpage. -->
-    <h1>Connected Devices</h1>
+    <!-- The header contains introductory information
+         and the main heading of the webpage. -->
 
-    <p>MotionOS hardware and system diagnostics.</p>
+    <header>
 
-    <!-- hr creates a horizontal divider.
-         It is a void element and requires no closing tag. -->
-    <hr>
+        <h1>MotionOS</h1>
+
+        <p>System Dashboard</p>
+
+    </header>
 
 
     <!-- ==========================================
-         SECTION 2: DEVICE INFORMATION
+         SECTION 2: NAVIGATION
          ========================================== -->
 
-    <!-- h2 represents a secondary section heading. -->
-    <h2>Raspberry Pi 4</h2>
+    <!-- The nav element groups related navigation links.
 
-    <!-- Displays an image.
-         src: Relative file path to the image.
-         alt: Alternative description of the image.
-         width: Displayed image width in pixels.
-         The height automatically adjusts to maintain proportions. -->
-    <img src="images/raspberry-pi.jpg"
-         alt="Raspberry Pi 4"
-         width="300">
+         CSS Flexbox will arrange these links horizontally
+         on larger screens and vertically on smaller screens.
 
-    <p>Function: Main processing unit</p>
-
-    <!-- strong indicates important text, displayed as bold by default. -->
-    <p>Status: <strong>Online</strong></p>
-
-
-    <h2>Genesis Watch</h2>
-
-    <p>Function: Wearable communication device</p>
-
-    <!-- em emphasizes text, displayed as italic by default. -->
-    <p>Status: <em>Disconnected</em></p>
-
-    <hr>
-
-
-    <!-- ==========================================
-         SECTION 3: UNORDERED LIST
-         ========================================== -->
-
-    <h2>Hardware Inventory</h2>
-
-    <!-- ul creates an unordered list.
-         Each li element represents an individual list item.
-         Items use bullet points instead of numbers. -->
-
-    <ul>
-        <li>Raspberry Pi 4</li>
-        <li>Genesis Watch</li>
-        <li>Raspberry Pi Pico</li>
-        <li>Webcam</li>
-    </ul>
-
-    <hr>
-
-
-    <!-- ==========================================
-         SECTION 4: ORDERED LIST
-         ========================================== -->
-
-    <h2>System Startup Sequence</h2>
-
-    <!-- ol creates an ordered list.
-
-         type="1" specifies numerical ordering.
-         start="1" specifies the starting number.
-
-         Both attributes are optional because these are the defaults.
-
-         Other numbering types:
-         type="A" : A, B, C
-         type="a" : a, b, c
-         type="I" : I, II, III
-         type="i" : i, ii, iii
+         href: Specifies the destination webpage.
+         target="_blank": Opens the page in a new tab.
+         rel="noopener": Prevents the new page from accessing
+                         the original browser window.
     -->
 
-    <ol type="1" start="1">
-        <li>Initialize Raspberry Pi</li>
-        <li>Connect to network</li>
-        <li>Initialize camera</li>
-        <li>Check connected devices</li>
-    </ol>
+    <nav>
 
+        <a href="index.html">Home</a>
 
-    <!-- Ordered lists can start at a different number.
-         This example continues the previous list from step 5. -->
+        <a href="devices.html"
+           target="_blank"
+           rel="noopener">
 
-    <h3>Secondary Startup Sequence</h3>
+            Connected Devices
 
-    <ol type="1" start="5">
-        <li>Initialize sensors</li>
-        <li>Run diagnostics</li>
-        <li>Begin operation</li>
-    </ol>
+        </a>
 
-    <hr>
+        <a href="controls.html"
+           target="_blank"
+           rel="noopener">
 
+            Control Panel
 
-    <!-- ==========================================
-         SECTION 5: NESTED LISTS
-         ========================================== -->
+        </a>
 
-    <h2>Hardware Hierarchy</h2>
-
-    <!-- A nested list is a list placed inside another list item.
-         This allows us to represent parent-child relationships.
-
-         Notice that the inner ul is placed BEFORE the parent
-         item's closing li tag. -->
-
-    <ul>
-
-        <li>Raspberry Pi 4
-
-            <ul>
-                <li>Webcam</li>
-                <li>Obstacle sensor</li>
-            </ul>
-
-        </li>
-
-        <li>Genesis Watch
-
-            <ul>
-                <li>Accelerometer</li>
-                <li>Touchscreen</li>
-            </ul>
-
-        </li>
-
-    </ul>
-
-    <hr>
+    </nav>
 
 
     <!-- ==========================================
-         SECTION 6: HARDWARE STATUS TABLE
+         SECTION 3: MAIN CONTENT
          ========================================== -->
 
-    <h2>Device Status Table</h2>
+    <!-- The main element contains the primary
+         content of the webpage. -->
 
-    <!-- table contains the complete table.
-
-         HTML tables are constructed ROW BY ROW.
-
-         thead: Groups the header rows.
-         tbody: Groups the main data rows.
-         tfoot: Groups the footer rows.
-
-         tr: Creates a table row.
-         th: Creates a header cell.
-         td: Creates a data cell.
-    -->
-
-    <table>
-
-        <!-- Table column headings -->
-        <thead>
-
-            <tr>
-                <th>Device</th>
-                <th>Status</th>
-                <th>Connection</th>
-            </tr>
-
-        </thead>
+    <main>
 
 
-        <!-- Main table data.
-             Each tr creates a new row.
-             Each td creates a cell within that row. -->
+        <!-- ======================================
+             SYSTEM STATUS
+             ====================================== -->
 
-        <tbody>
+        <!-- A section groups related information.
 
-            <tr>
-                <td>Raspberry Pi 4</td>
-                <td>Online</td>
-                <td>Wi-Fi</td>
-            </tr>
+             The id uniquely identifies this section
+             for future CSS and JavaScript use. -->
 
-            <tr>
-                <td>Genesis Watch</td>
-                <td>Offline</td>
-                <td>Bluetooth</td>
-            </tr>
+        <section id="system-status">
 
-            <tr>
-                <td>Raspberry Pi Pico</td>
-                <td>Online</td>
-                <td>USB</td>
-            </tr>
+            <h2>System Status</h2>
 
-            <tr>
-                <td>Webcam</td>
-                <td>Online</td>
-                <td>USB</td>
-            </tr>
+            <!-- span allows us to individually style
+                 or modify specific portions of text.
 
-        </tbody>
+                 class: Allows multiple elements to share styling.
+                 id: Identifies an individual element.
+            -->
+
+            <p>
+                System:
+
+                <span id="system-state"
+                      class="status-online">
+
+                    Online
+
+                </span>
+
+            </p>
+
+            <p>
+                Camera:
+
+                <span id="camera-state"
+                      class="status-online">
+
+                    Connected
+
+                </span>
+
+            </p>
+
+            <p class="demo-note">
+                Simulated device statuses.
+            </p>
+
+        </section>
 
 
-        <!-- Table footer.
-             colspan="3" allows a single cell to occupy
-             the width of all three columns.
+        <!-- ======================================
+             CONNECTED DEVICES
+             ====================================== -->
 
-             rowspan can similarly extend a cell vertically
-             across multiple rows. -->
+        <section id="connected-devices">
 
-        <tfoot>
+            <h2>Connected Devices</h2>
 
-            <tr>
-                <td colspan="3">Device statuses are simulated.</td>
-            </tr>
+            <!-- device-grid is the parent container.
 
-        </tfoot>
+                 CSS Grid will arrange its direct children
+                 into rows and columns.
 
-    </table>
+                 Each child container uses the device-card class,
+                 allowing all cards to share the same styling.
 
-    <hr>
+                 Individual IDs allow JavaScript to identify
+                 and update specific device cards later.
+            -->
+
+            <div class="device-grid">
+
+
+                <!-- RASPBERRY PI 4 -->
+
+                <div class="device-card"
+                     id="raspberry-pi">
+
+                    <h3>Raspberry Pi 4</h3>
+
+                    <p>
+                        Status:
+
+                        <span class="status-online">
+                            Online
+                        </span>
+                    </p>
+
+                </div>
+
+
+                <!-- GENESIS WATCH -->
+
+                <div class="device-card"
+                     id="genesis-watch">
+
+                    <h3>Genesis Watch</h3>
+
+                    <p>
+                        Status:
+
+                        <span class="status-offline">
+                            Offline
+                        </span>
+                    </p>
+
+                </div>
+
+
+                <!-- RASPBERRY PI PICO -->
+
+                <div class="device-card"
+                     id="raspberry-pi-pico">
+
+                    <h3>Raspberry Pi Pico</h3>
+
+                    <p>
+                        Status:
+
+                        <span class="status-online">
+                            Online
+                        </span>
+                    </p>
+
+                </div>
+
+
+                <!-- WEBCAM -->
+
+                <div class="device-card"
+                     id="webcam">
+
+                    <h3>Webcam</h3>
+
+                    <p>
+                        Status:
+
+                        <span class="status-online">
+                            Online
+                        </span>
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             QUICK CONTROLS
+             ====================================== -->
+
+        <section id="quick-controls">
+
+            <h2>Quick Controls</h2>
+
+            <!-- The control-group container uses Flexbox
+                 to arrange the individual controls. -->
+
+            <div class="control-group">
+
+
+                <!-- CHECKBOX INPUT
+
+                     The input is nested inside its label,
+                     so no matching for attribute is needed.
+
+                     The id is retained for future JavaScript.
+
+                     The choice class allows CSS to style
+                     this type of control.
+                -->
+
+                <label class="choice">
+
+                    <input type="checkbox"
+                           id="enable-camera">
+
+                    <span>Enable Camera</span>
+
+                </label>
+
+
+                <!-- RANGE INPUT (SLIDER)
+
+                     min: Minimum allowed value.
+                     max: Maximum allowed value.
+                     step: Adjustment increment.
+                     value: Initial value.
+
+                     The field class allows CSS to align
+                     the label text and input using Flexbox.
+                -->
+
+                <label class="field">
+
+                    Motor Speed (%):
+
+                    <input type="range"
+                           id="motor-speed"
+                           min="0"
+                           max="100"
+                           step="10"
+                           value="50">
+
+                </label>
+
+            </div>
+
+            <p class="demo-note">
+                Practice controls only; no hardware connection.
+            </p>
+
+        </section>
+
+
+    </main>
 
 
     <!-- ==========================================
-         SECTION 7: NAVIGATION
+         SECTION 4: FOOTER
          ========================================== -->
 
-    <!-- The anchor element creates a clickable hyperlink.
+    <!-- The footer contains closing information
+         about the webpage. -->
 
-         href: Specifies the destination.
-         target="_self": Opens the link in the current tab.
-         title: Displays additional information when hovered over. -->
+    <footer>
 
-    <a href="index.html"
-       target="_self"
-       title="Return to the MotionOS homepage">
+        <p>MotionOS | Development Sandbox</p>
 
-        Return to Dashboard
+    </footer>
 
-    </a>
-
-    <!-- Opens the MotionOS control panel in a new tab. -->
-
-<a href="controls.html"
-   target="_blank"
-   title="Configure MotionOS devices">
-
-    Control Panel
-
-</a>
-
-<br>
 
 </body>
 

@@ -1,281 +1,1168 @@
 /* ==========================================
-   SECTION 1: GENERAL WEBPAGE STYLING
+   SECTION 1: CSS VARIABLES
    ========================================== */
 
 /*
-    body targets the entire visible webpage.
+    :root represents the root element of the document.
+
+    Custom CSS properties begin with two hyphens (--).
+
+    Variables allow us to define reusable values.
+    Instead of repeatedly writing the same colors,
+    we access them using var().
+
+    Changing a variable here updates every element
+    that references that variable.
+*/
+
+:root {
+
+    /* Main theme colors */
+    --primary-color: #24578a;
+    --secondary-color: #17365d;
+    --heading-color: #40c02f;
+
+    /* Background and text colors */
+    --background-color: #eef2f6;
+    --card-color: #ffffff;
+    --text-color: #1e293b;
+    --border-color: #cbd5e1;
+
+    /* System status colors */
+    --online-color: #18733b;
+    --offline-color: #a52e36;
+
+    /* Layout properties */
+    --card-radius: 10px;
+    --standard-spacing: 15px;
+    --transition-speed: 0.3s;
+
+}
+
+
+/* ==========================================
+   SECTION 2: UNIVERSAL SELECTOR
+   ========================================== */
+
+/*
+    The universal selector (*) targets all elements.
+
+    box-sizing: border-box means that an element's
+    declared width includes its padding and border.
+
+    This makes element dimensions easier to predict.
+
+    ::before and ::after are pseudo-elements.
+    They receive the same box-sizing behavior.
+*/
+
+*,
+*::before,
+*::after {
+
+    box-sizing: border-box;
+
+}
+
+
+/* ==========================================
+   SECTION 3: GENERAL WEBPAGE STYLING
+   ========================================== */
+
+/*
+    body represents the visible webpage.
 
     font-family: Specifies the font.
     background-color: Sets the background color.
     color: Sets the default text color.
-    max-width: Limits the width of the content.
-    margin: Controls the outside spacing.
-    padding: Controls the inside spacing.
+    width: Specifies the relative width.
+    max-width: Prevents the content becoming too wide.
+
+    margin: 0 auto centers the body horizontally.
+
+    padding creates space between the content
+    and the outer boundary.
 */
 
 body {
+
     font-family: Arial, sans-serif;
-    background-color: #eef2f6;
-    color: #1e293b;
+
+    background-color: var(--background-color);
+
+    color: var(--text-color);
+
+    width: 100%;
+
     max-width: 1100px;
+
     margin: 0 auto;
+
     padding: 25px;
+
+    line-height: 1.6;
+
 }
 
 
 /* ==========================================
-   SECTION 2: HEADINGS
+   SECTION 4: HEADINGS
    ========================================== */
 
-/* Each selector targets a different heading level. */
+/*
+    Element selectors target every occurrence
+    of a particular HTML tag.
+
+    rem is a relative unit based on the root
+    element's font size.
+
+    If the root font size is 16px:
+    2rem = 32px
+    1.5rem = 24px
+*/
 
 h1 {
-    color: #40c02f;
-    font-size: 36px;
+
+    color: var(--heading-color);
+
+    font-size: 2.25rem;
+
+    margin-top: 0;
+
 }
 
 h2 {
-    color: #24578a;
-    font-size: 24px;
+
+    color: var(--primary-color);
+
+    font-size: 1.5rem;
+
+    margin-top: 0;
+
 }
 
 h3 {
-    color: #334155;
-    font-size: 18px;
+
+    color: var(--text-color);
+
+    font-size: 1.125rem;
+
 }
 
 
 /* ==========================================
-   SECTION 3: HEADER AND NAVIGATION
+   SECTION 5: HEADER
    ========================================== */
 
+/*
+    Styles every semantic header container.
+*/
+
 header {
-    background-color: #17365d;
-    padding: 25px;
-    border-radius: 10px;
+
+    background-color: var(--secondary-color);
+
     color: white;
+
+    padding: 25px;
+
+    border-radius: var(--card-radius);
+
 }
 
+
 /*
-    header h1 targets only h1 elements located
-    inside the header container.
+    header h1 is a descendant selector.
+
+    It targets h1 elements located inside
+    a header element.
 */
 
 header h1 {
-    color: white;
+
+    color: var(--heading-color);
+
+    margin-bottom: 5px;
+
 }
 
-nav {
-    background-color: #dbe5ef;
-    padding: 15px;
-    border-radius: 8px;
-    margin-top: 15px;
+header p {
+
+    margin: 0;
+
 }
 
 
 /* ==========================================
-   SECTION 4: HYPERLINKS
+   SECTION 6: NAVIGATION — FLEXBOX
    ========================================== */
 
 /*
-    text-decoration: none removes the underline.
+    display: flex activates Flexbox.
 
-    margin-right adds space between links.
+    flex-direction: row arranges the child
+    elements horizontally.
+
+    align-items: center aligns them along
+    the cross axis.
+
+    justify-content controls alignment along
+    the main axis.
+
+    flex-wrap: wrap allows the links to move
+    to another line if space is limited.
+
+    gap controls the spacing between items.
+*/
+
+nav {
+
+    display: flex;
+
+    flex-direction: row;
+
+    justify-content: flex-start;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    background-color: #dbe5ef;
+
+    padding: var(--standard-spacing);
+
+    margin-top: var(--standard-spacing);
+
+    border-radius: var(--card-radius);
+
+}
+
+
+/* ==========================================
+   SECTION 7: HYPERLINKS
+   ========================================== */
+
+/*
+    text-decoration: none removes the default
+    underline from hyperlinks.
+
+    font-weight: bold increases font thickness.
+
+    transition gradually changes the listed
+    properties instead of changing instantly.
 */
 
 a {
-    color: #24578a;
+
+    color: var(--primary-color);
+
     text-decoration: none;
+
     font-weight: bold;
-    margin-right: 15px;
+
+    transition: color var(--transition-speed);
+
 }
 
+
 /*
-    :hover applies styling when the mouse
-    is positioned over an element.
+    :hover is a pseudo-class.
+
+    It applies when the mouse pointer is
+    positioned over the element.
 */
 
 a:hover {
+
     color: #0d6efd;
+
     text-decoration: underline;
+
 }
 
 
 /* ==========================================
-   SECTION 5: SEMANTIC CONTAINERS
+   SECTION 8: SEMANTIC CONTAINERS
    ========================================== */
 
 /*
-    Every section element receives a white
-    background, rounded corners and spacing.
+    main contains the primary content.
+
+    section groups related content into
+    individual containers.
+
+    border-radius rounds the corners.
+
+    box-shadow adds a shadow around the section.
+
+    The shadow values represent:
+    Horizontal offset
+    Vertical offset
+    Blur radius
+    Shadow color
 */
 
+main {
+
+    margin-top: 20px;
+
+}
+
 section {
-    background-color: white;
+
+    background-color: var(--card-color);
+
     padding: 20px;
+
     margin: 20px 0;
-    border-radius: 10px;
-    border: 1px solid #d1d9e0;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: var(--card-radius);
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+
 }
 
 
 /* ==========================================
-   SECTION 6: DEVICE CARDS
+   SECTION 9: DEVICE GRID
+   ========================================== */
+
+/*
+    display: grid activates CSS Grid.
+
+    grid-template-columns defines the columns.
+
+    repeat(2, minmax(0, 1fr)) creates two
+    equal-width columns.
+
+    fr represents a fraction of available space.
+
+    minmax(0, 1fr) allows the columns to shrink
+    when the available width becomes smaller.
+
+    gap creates space between rows and columns.
+*/
+
+.device-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: var(--standard-spacing);
+
+}
+
+
+/* ==========================================
+   SECTION 10: DEVICE CARDS
    ========================================== */
 
 /*
     A period before a selector identifies a class.
 
-    .device-card targets every HTML element
-    containing class="device-card".
+    .device-card targets every element containing
+    class="device-card".
+
+    All cards share these styling instructions.
 */
 
 .device-card {
+
     background-color: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 15px;
-    margin-bottom: 12px;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: var(--card-radius);
+
+    padding: var(--standard-spacing);
+
+    transition:
+        box-shadow var(--transition-speed),
+        transform var(--transition-speed);
+
+}
+
+
+/*
+    Removes unnecessary spacing above the card heading.
+*/
+
+.device-card h3 {
+
+    margin-top: 0;
+
+}
+
+
+/*
+    translateY(-3px) moves the card upward
+    by three pixels when the mouse is hovering.
+
+    This is a CSS transformation.
+
+    No JavaScript is required.
+*/
+
+.device-card:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+
 }
 
 
 /* ==========================================
-   SECTION 7: INDIVIDUAL ELEMENTS
+   SECTION 11: STATUS INDICATORS
    ========================================== */
+
+/*
+    Reusable classes allow status indicators
+    to share consistent colors.
+
+    JavaScript will eventually change which
+    class is assigned to an element.
+
+    This is preferable to individually styling
+    every status through its ID.
+*/
+
+.status-online {
+
+    color: var(--online-color);
+
+    font-weight: bold;
+
+}
+
+.status-offline {
+
+    color: var(--offline-color);
+
+    font-weight: bold;
+
+}
+
 
 /*
     A hashtag before a selector identifies an ID.
 
-    #system-state targets the specific element
-    containing id="system-state".
+    Unlike a class, an ID should be unique
+    within each HTML document.
 */
 
-#system-state {
-    color: green;
+#system-state,
+#camera-state {
+
     font-weight: bold;
+
 }
 
-#camera-state {
-    color: green;
-    font-weight: bold;
+
+/*
+    Styles informational notes without making
+    them as prominent as the main content.
+*/
+
+.demo-note {
+
+    color: #475569;
+
+    font-size: 0.875rem;
+
 }
 
 
 /* ==========================================
-   SECTION 8: BUTTONS
+   SECTION 12: BUTTON AND CONTROL LAYOUT
    ========================================== */
 
 /*
-    border-radius: Rounds the corners.
-    cursor: pointer changes the mouse cursor
-    when hovering over the button.
+    Both classes create Flexbox containers.
+
+    Their direct children are arranged in rows.
+
+    Multiple selectors separated by a comma
+    share the same styling.
+*/
+
+.control-buttons,
+.control-group {
+
+    display: flex;
+
+    flex-direction: row;
+
+    justify-content: flex-start;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: var(--standard-spacing);
+
+}
+
+
+/* ==========================================
+   SECTION 13: BUTTON STYLING
+   ========================================== */
+
+/*
+    border: none removes the default border.
+
+    cursor: pointer changes the cursor to a hand
+    when the user hovers over the button.
+
+    transition animates changes to the
+    background color and transformation.
 */
 
 button {
-    background-color: #24578a;
+
+    background-color: var(--primary-color);
+
     color: white;
+
     border: none;
+
     border-radius: 6px;
+
     padding: 10px 18px;
-    font-size: 15px;
+
+    font-family: inherit;
+
+    font-size: 0.9375rem;
+
     cursor: pointer;
+
+    transition:
+
+        background-color var(--transition-speed),
+
+        transform var(--transition-speed);
+
 }
 
+
+/*
+    scale(1.05) increases the visual size
+    of the button by 5%.
+*/
+
 button:hover {
-    background-color: #17365d;
+
+    background-color: var(--secondary-color);
+
+    transform: scale(1.05);
+
+}
+
+
+/*
+    :active applies while the button is
+    being pressed.
+
+    scale(0.95) reduces the button size by 5%.
+*/
+
+button:active {
+
+    transform: scale(0.95);
+
+}
+
+
+/*
+    :disabled applies when an element has
+    the disabled HTML attribute.
+*/
+
+button:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+
+/*
+    Individually styles the Stop System button.
+
+    This uses the unique ID instead of
+    affecting every button.
+*/
+
+#stop-button {
+
+    background-color: var(--offline-color);
+
+}
+
+#stop-button:hover {
+
+    background-color: #78232a;
+
 }
 
 
 /* ==========================================
-   SECTION 9: FORMS AND INPUTS
+   SECTION 14: FORMS
    ========================================== */
 
+/*
+    Forms group related input fields.
+
+    The form receives its own border,
+    background and padding.
+*/
+
 form {
-    background-color: white;
+
+    background-color: var(--card-color);
+
     padding: 20px;
-    border-radius: 10px;
-    border: 1px solid #cbd5e1;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: var(--card-radius);
+
 }
 
-/*
-    Attribute selectors allow us to target
-    specific types of input.
 
-    These styles affect only text inputs,
-    numerical inputs and dropdown menus.
+/* ==========================================
+   SECTION 15: NESTED LABELS AND INPUTS
+   ========================================== */
+
+/*
+    Our preferred HTML structure nests
+    the input directly inside its label.
+
+    display: inline-flex allows the label
+    to act as an inline Flexbox container.
+
+    align-items: center aligns the text
+    and input vertically.
+
+    flex-wrap allows controls to wrap
+    when space becomes limited.
+*/
+
+.field,
+.choice {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+}
+
+.choice {
+
+    padding: 4px 0;
+
+}
+
+
+/* ==========================================
+   SECTION 16: TEXT AND NUMERICAL INPUTS
+   ========================================== */
+
+/*
+    Attribute selectors target elements
+    based on their HTML attributes.
+
+    input[type="text"] targets text inputs.
+
+    input[type="number"] targets numerical inputs.
+
+    The comma allows multiple selectors to
+    share these same styling instructions.
 */
 
 input[type="text"],
 input[type="number"],
-select {
+select,
+textarea {
+
     padding: 8px;
-    font-size: 15px;
+
+    font-family: inherit;
+
+    font-size: 0.9375rem;
+
+    color: var(--text-color);
+
+    background-color: white;
+
     border: 1px solid #94a3b8;
+
     border-radius: 5px;
+
+    max-width: 100%;
+
 }
 
-/* Styles only range inputs (sliders). */
+
+/*
+    Assigns a specific width to numerical inputs.
+*/
+
+input[type="number"] {
+
+    width: 100px;
+
+}
+
+
+/* ==========================================
+   SECTION 17: SLIDERS
+   ========================================== */
+
+/*
+    accent-color changes the color of supported
+    native browser controls.
+
+    max-width prevents the slider from becoming
+    wider than its containing element.
+*/
 
 input[type="range"] {
+
     width: 220px;
-    accent-color: #24578a;
+
+    max-width: 100%;
+
+    accent-color: var(--primary-color);
+
+    cursor: pointer;
+
 }
 
-/* Changes the selected color of these controls. */
+
+/*
+    Styles the numerical speed display.
+*/
+
+#speed-display {
+
+    color: var(--primary-color);
+
+    font-weight: bold;
+
+}
+
+
+/* ==========================================
+   SECTION 18: CHECKBOXES AND RADIO BUTTONS
+   ========================================== */
+
+/*
+    Both input types use the same accent color.
+*/
 
 input[type="checkbox"],
 input[type="radio"] {
-    accent-color: #24578a;
+
+    accent-color: var(--primary-color);
+
+    cursor: pointer;
+
+}
+
+
+/*
+    :checked applies when a checkbox or radio
+    button is selected.
+
+    The + symbol is an adjacent sibling selector.
+
+    It targets the span immediately following
+    the checked input inside our nested label.
+
+    Result:
+    The text becomes green and bold when selected.
+*/
+
+.choice input:checked + span {
+
+    color: var(--online-color);
+
+    font-weight: bold;
+
 }
 
 
 /* ==========================================
-   SECTION 10: TABLES
+   SECTION 19: TEXTAREA
    ========================================== */
 
 /*
-    width: 100% makes the table fill its container.
+    textarea accepts multiple lines of text.
 
-    border-collapse combines neighboring borders
-    into a single border.
+    resize: vertical allows the user to change
+    its height without changing its width.
+
+    min-height defines its minimum height.
+*/
+
+textarea {
+
+    width: 300px;
+
+    min-height: 100px;
+
+    resize: vertical;
+
+}
+
+
+/* ==========================================
+   SECTION 20: INPUT FOCUS
+   ========================================== */
+
+/*
+    :focus-visible applies when the browser
+    determines that a visible focus indicator
+    should be displayed, typically during
+    keyboard navigation.
+
+    outline differs from border because it
+    does not occupy additional layout space.
+*/
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+
+    outline: 3px solid var(--primary-color);
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==========================================
+   SECTION 21: IMAGES
+   ========================================== */
+
+/*
+    max-width: 100% prevents images from
+    exceeding their parent container.
+
+    height: auto maintains the original
+    image proportions.
+*/
+
+img {
+
+    max-width: 100%;
+
+    height: auto;
+
+    border-radius: var(--card-radius);
+
+}
+
+
+/* ==========================================
+   SECTION 22: TABLE CONTAINER
+   ========================================== */
+
+/*
+    overflow-x: auto creates horizontal scrolling
+    when the content exceeds the available width.
+
+    This is particularly useful for tables when
+    viewing a webpage on a mobile phone.
+*/
+
+.table-scroll {
+
+    overflow-x: auto;
+
+}
+
+
+/* ==========================================
+   SECTION 23: TABLES
+   ========================================== */
+
+/*
+    width: 100% fills the available container.
+
+    border-collapse: collapse combines adjacent
+    cell borders into a single border.
 */
 
 table {
+
     width: 100%;
+
     border-collapse: collapse;
-    background-color: white;
+
+    background-color: var(--card-color);
+
 }
+
+
+th,
+td {
+
+    border: 1px solid var(--border-color);
+
+    padding: 12px;
+
+    text-align: left;
+
+}
+
 
 /*
-    A comma allows multiple selectors
-    to share the same styling.
+    Styles table header cells individually.
 */
 
-th, td {
-    border: 1px solid #cbd5e1;
-    padding: 12px;
-    text-align: left;
-}
-
 th {
-    background-color: #17365d;
+
+    background-color: var(--secondary-color);
+
     color: white;
+
 }
 
-/* Highlights a table row when hovered over. */
+
+/*
+    :nth-child(even) targets every even-numbered row.
+
+    This produces alternating row colors,
+    making larger tables easier to read.
+*/
+
+tbody tr:nth-child(even) {
+
+    background-color: #f1f5f9;
+
+}
+
+
+/*
+    Highlights a row while hovering over it.
+*/
 
 tbody tr:hover {
+
     background-color: #e2e8f0;
+
+}
+
+
+tfoot {
+
+    color: #475569;
+
+    font-style: italic;
+
 }
 
 
 /* ==========================================
-   SECTION 11: FOOTER
+   SECTION 24: HORIZONTAL DIVIDERS
+   ========================================== */
+
+/*
+    Removes the default hr border and replaces
+    it with a single horizontal line.
+*/
+
+hr {
+
+    border: none;
+
+    border-top: 1px solid var(--border-color);
+
+    margin: 20px 0;
+
+}
+
+
+/* ==========================================
+   SECTION 25: FOOTER
    ========================================== */
 
 footer {
+
     text-align: center;
+
     color: #64748b;
-    padding: 15px;
-    font-size: 14px;
+
+    padding: var(--standard-spacing);
+
+    font-size: 0.875rem;
+
+}
+
+
+/* ==========================================
+   SECTION 26: RESPONSIVE DESIGN
+   ========================================== */
+
+/*
+    @media is a media query.
+
+    These rules are only applied when the
+    browser viewport is 600px wide or less.
+
+    This allows the website to adapt to
+    smaller screens, such as mobile phones.
+
+    Because these rules appear at the bottom
+    of the stylesheet, they override matching
+    earlier rules when the condition is true.
+*/
+
+@media (max-width: 600px) {
+
+
+    /* Reduce the outside webpage padding. */
+
+    body {
+
+        padding: 10px;
+
+    }
+
+
+    /* Reduce the heading size. */
+
+    h1 {
+
+        font-size: 1.75rem;
+
+    }
+
+
+    /* Reduce container padding. */
+
+    header,
+    section,
+    form {
+
+        padding: 15px;
+
+    }
+
+
+    /* Change two grid columns into one column. */
+
+    .device-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    /*
+        Change navigation and control groups
+        from horizontal to vertical layouts.
+    */
+
+    nav,
+    .control-group {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+
+    /*
+        Reduce the spacing inside table cells.
+    */
+
+    th,
+    td {
+
+        padding: 8px;
+
+    }
+
+
+    /*
+        Stack the text and input vertically
+        inside field labels.
+    */
+
+    .field {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+
+    /*
+        Prevent larger input fields from
+        overflowing their containers.
+    */
+
+    input[type="text"],
+    textarea,
+    select {
+
+        max-width: 100%;
+
+    }
+
+}
+
+
+/* ==========================================
+   SECTION 27: REDUCED MOTION
+   ========================================== */
+
+/*
+    This media query checks whether the user
+    has requested reduced motion through
+    their operating system or browser settings.
+
+    If so, unnecessary visual animations
+    are removed.
+
+    This improves accessibility.
+*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    button,
+    .device-card,
+    a {
+
+        transition: none;
+
+    }
+
+    button:hover,
+    button:active,
+    .device-card:hover {
+
+        transform: none;
+
+    }
+
 }

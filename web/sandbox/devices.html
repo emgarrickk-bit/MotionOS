@@ -1,39 +1,493 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <!-- Connects this webpage to our external CSS stylesheet. -->
-<link rel="stylesheet" href="style.css">
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Connected Devices</title>
+
+    <!-- Connects this webpage to our shared stylesheet. -->
+
+    <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-    <h1>Connected Devices</h1>
+    <!-- ==========================================
+         SECTION 1: PAGE HEADER
+         ========================================== -->
 
-    <hr>
+    <header>
 
-    <!-- Raspberry Pi -->
-    <h2>Raspberry Pi 4</h2>
+        <h1>Connected Devices</h1>
 
-    <img src="images/raspberry-pi.jpg"
-         alt="Raspberry Pi 4"
-         width="300">
+        <p>MotionOS hardware and system diagnostics.</p>
 
-    <p>Function: Main processing unit</p>
-    <p>Status: <strong>Online</strong></p>
+    </header>
 
-    <!-- Genesis Watch -->
-    <h2>Genesis Watch</h2>
 
-    <p>Function: Wearable communication device</p>
-    <p>Status: <em>Disconnected</em></p>
+    <!-- ==========================================
+         SECTION 2: NAVIGATION
+         ========================================== -->
 
-    <hr>
+    <!-- Flexbox in our stylesheet controls the
+         arrangement and spacing of navigation links. -->
 
-    <!-- Return to homepage -->
-    <a href="index.html">Return to Dashboard</a>
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="devices.html">Connected Devices</a>
+
+        <a href="controls.html"
+           target="_blank"
+           rel="noopener">
+
+            Control Panel
+
+        </a>
+
+    </nav>
+
+
+    <!-- ==========================================
+         SECTION 3: MAIN CONTENT
+         ========================================== -->
+
+    <main>
+
+
+        <!-- ======================================
+             DEVICE INFORMATION
+             ====================================== -->
+
+        <section id="device-information">
+
+            <h2>Device Information</h2>
+
+            <!-- The parent container uses CSS Grid.
+
+                 All four child containers share the
+                 device-card class for consistent styling.
+
+                 A media query will change the grid
+                 to one column on smaller screens.
+            -->
+
+            <div class="device-grid">
+
+
+                <!-- RASPBERRY PI 4 -->
+
+                <div class="device-card"
+                     id="raspberry-pi">
+
+                    <h3>Raspberry Pi 4</h3>
+
+                    <!-- Image example:
+
+                         Remove the comment markers below once
+                         raspberry-pi.jpg is in your images folder.
+
+                         src: Location of the image.
+                         alt: Alternative text description.
+                         width: Initial displayed width.
+
+                         CSS prevents the image from exceeding
+                         the width of its parent container.
+                    -->
+
+                    <!--
+                    <img src="images/raspberry-pi.jpg"
+                         alt="Raspberry Pi 4"
+                         width="300">
+                    -->
+
+                    <p>Function: Main processing unit</p>
+
+                    <p>Connection: Wi-Fi</p>
+
+                    <p>
+                        Status:
+
+                        <span class="status-online">
+                            Online
+                        </span>
+                    </p>
+
+                </div>
+
+
+                <!-- GENESIS WATCH -->
+
+                <div class="device-card"
+                     id="genesis-watch">
+
+                    <h3>Genesis Watch</h3>
+
+                    <p>Function: Wearable communication device</p>
+
+                    <p>Connection: Bluetooth</p>
+
+                    <p>
+                        Status:
+
+                        <span class="status-offline">
+                            Offline
+                        </span>
+                    </p>
+
+                </div>
+
+
+                <!-- RASPBERRY PI PICO -->
+
+                <div class="device-card"
+                     id="raspberry-pi-pico">
+
+                    <h3>Raspberry Pi Pico</h3>
+
+                    <p>Function: Sensor and actuator control</p>
+
+                    <p>Connection: USB</p>
+
+                    <p>
+                        Status:
+
+                        <span class="status-online">
+                            Online
+                        </span>
+                    </p>
+
+                </div>
+
+
+                <!-- WEBCAM -->
+
+                <div class="device-card"
+                     id="webcam">
+
+                    <h3>Webcam</h3>
+
+                    <p>Function: Image and video capture</p>
+
+                    <p>Connection: USB</p>
+
+                    <p>
+                        Status:
+
+                        <span class="status-online">
+                            Online
+                        </span>
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             HARDWARE INVENTORY
+             ====================================== -->
+
+        <section id="hardware-inventory">
+
+            <h2>Hardware Inventory</h2>
+
+            <!-- ul creates an unordered list.
+
+                 li represents an individual list item.
+                 List items appear as bullet points.
+            -->
+
+            <ul>
+
+                <li>Raspberry Pi 4</li>
+
+                <li>Genesis Watch</li>
+
+                <li>Raspberry Pi Pico</li>
+
+                <li>Webcam</li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- ======================================
+             SYSTEM STARTUP SEQUENCE
+             ====================================== -->
+
+        <section id="startup-sequence">
+
+            <h2>System Startup Sequence</h2>
+
+            <!-- ol creates an ordered list.
+
+                 type="1": Numerical ordering.
+                 start="1": Begins numbering at 1.
+
+                 These are the default values.
+
+                 Other numbering types:
+                 A = Uppercase letters
+                 a = Lowercase letters
+                 I = Uppercase Roman numerals
+                 i = Lowercase Roman numerals
+            -->
+
+            <ol type="1" start="1">
+
+                <li>Initialize Raspberry Pi</li>
+
+                <li>Connect to network</li>
+
+                <li>Initialize camera</li>
+
+                <li>Check connected devices</li>
+
+            </ol>
+
+
+            <h3>Secondary Startup Sequence</h3>
+
+            <!-- start="5" continues numbering from 5,
+                 producing 5, 6 and 7.
+            -->
+
+            <ol type="1" start="5">
+
+                <li>Initialize sensors</li>
+
+                <li>Run diagnostics</li>
+
+                <li>Begin operation</li>
+
+            </ol>
+
+        </section>
+
+
+        <!-- ======================================
+             HARDWARE HIERARCHY
+             ====================================== -->
+
+        <section id="hardware-hierarchy">
+
+            <h2>Hardware Hierarchy</h2>
+
+            <!-- Nested lists represent parent-child relationships.
+
+                 The inner list is placed inside the parent
+                 list item, before its closing li tag.
+            -->
+
+            <ul>
+
+                <li>
+                    Raspberry Pi 4
+
+                    <ul>
+                        <li>Webcam</li>
+                        <li>Obstacle sensor</li>
+                    </ul>
+
+                </li>
+
+
+                <li>
+                    Genesis Watch
+
+                    <ul>
+                        <li>Accelerometer</li>
+                        <li>Touchscreen</li>
+                    </ul>
+
+                </li>
+
+
+                <li>
+                    Raspberry Pi Pico
+
+                    <ul>
+                        <li>Servo motor</li>
+                        <li>External sensors</li>
+                    </ul>
+
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- ======================================
+             DEVICE DIAGNOSTICS TABLE
+             ====================================== -->
+
+        <section id="device-diagnostics">
+
+            <h2>Device Status Table</h2>
+
+            <!-- table-scroll is a parent container.
+
+                 CSS overflow-x: auto allows the table to
+                 scroll horizontally on narrow screens instead
+                 of forcing the entire webpage to become wider.
+            -->
+
+            <div class="table-scroll">
+
+
+                <!-- HTML tables are constructed row by row.
+
+                     table: Contains the entire table.
+                     thead: Groups the header rows.
+                     tbody: Groups the data rows.
+                     tfoot: Groups the footer rows.
+
+                     tr: Creates an individual row.
+                     th: Creates a header cell.
+                     td: Creates a data cell.
+                -->
+
+                <table>
+
+
+                    <!-- TABLE HEADINGS -->
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Device</th>
+
+                            <th>Status</th>
+
+                            <th>Connection</th>
+
+                            <th>Function</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <!-- TABLE DATA -->
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Raspberry Pi 4</td>
+
+                            <td class="status-online">
+                                Online
+                            </td>
+
+                            <td>Wi-Fi</td>
+
+                            <td>Main processing</td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>Genesis Watch</td>
+
+                            <td class="status-offline">
+                                Offline
+                            </td>
+
+                            <td>Bluetooth</td>
+
+                            <td>Wearable interface</td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>Raspberry Pi Pico</td>
+
+                            <td class="status-online">
+                                Online
+                            </td>
+
+                            <td>USB</td>
+
+                            <td>Hardware control</td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>Webcam</td>
+
+                            <td class="status-online">
+                                Online
+                            </td>
+
+                            <td>USB</td>
+
+                            <td>Image capture</td>
+
+                        </tr>
+
+                    </tbody>
+
+
+                    <!-- TABLE FOOTER
+
+                         colspan="4" allows one cell to span
+                         all four columns of the table.
+                    -->
+
+                    <tfoot>
+
+                        <tr>
+
+                            <td colspan="4">
+                                Device statuses are simulated.
+                            </td>
+
+                        </tr>
+
+                    </tfoot>
+
+
+                </table>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ==========================================
+         SECTION 4: FOOTER
+         ========================================== -->
+
+    <footer>
+
+        <p>MotionOS | Development Sandbox</p>
+
+    </footer>
+
 
 </body>
+
 </html>
